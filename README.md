@@ -19,6 +19,8 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/sinxy-sai/ClipKoru/releases/download/v1.1.0/ClipKoru-v1.1.0-Windows-x64.zip">下载 Windows x64 便携版 · v1.1.0</a></strong> ·
+  <a href="https://github.com/sinxy-sai/ClipKoru/releases/tag/v1.1.0">版本说明</a> ·
   <a href="#快速开始">快速开始</a> ·
   <a href="#支持的平台">支持的平台</a> ·
   <a href="#常见问题">常见问题</a> ·
@@ -34,7 +36,24 @@ ClipKoru 在 Windows 桌面和本机浏览器里使用同一套界面。你可�
 
 ## 快速开始
 
-准备 **Windows x64、Python 3.12 和 Git**。打开 PowerShell，运行以下命令。
+### Windows 便携版
+
+**[下载 ClipKoru v1.1.0 · Windows x64 ZIP](https://github.com/sinxy-sai/ClipKoru/releases/download/v1.1.0/ClipKoru-v1.1.0-Windows-x64.zip)**　[版本说明](https://github.com/sinxy-sai/ClipKoru/releases/tag/v1.1.0) · [SHA-256 校验文件](https://github.com/sinxy-sai/ClipKoru/releases/download/v1.1.0/ClipKoru-v1.1.0-Windows-x64.zip.sha256)
+
+完整解压 ZIP，打开 `ClipKoru` 文件夹。请保留与程序同级的 `_internal` 目录。压缩包已包含 Python 运行时和 FFmpeg，无需另行安装 Python 或 Git。
+
+| 使用方式 | 启动入口 | 退出方式 |
+| --- | --- | --- |
+| Windows 桌面 | 双击 `ClipKoru.exe` | 关闭桌面窗口 |
+| 本地网页 | 双击 `启动网页版.cmd` | 在「偏好设置」中选择「停止本地服务」 |
+
+桌面窗口使用 [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。若系统缺少该运行时，可以先用网页版。
+
+网页版会打开默认浏览器，默认地址是 [127.0.0.1:17366](http://127.0.0.1:17366)。若端口已占用，请使用程序自动打开的地址。关闭标签页后下载仍会继续。
+
+### 从源码运行
+
+准备 **Windows x64、Python 3.12 和 Git**。在 PowerShell 中运行以下命令。
 
 ```powershell
 git clone https://github.com/sinxy-sai/ClipKoru.git
@@ -44,16 +63,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py
 ```
 
-没有安装 Git 时，可以[下载源码 ZIP](https://github.com/sinxy-sai/ClipKoru/archive/refs/heads/main.zip)，解压后在含有 `main.py` 的文件夹中打开 PowerShell，从第三行开始运行。桌面窗口使用 [Microsoft Edge WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。前端随程序提供，无需安装 Node.js。
+没有安装 Git 时，可以[下载源码 ZIP](https://github.com/sinxy-sai/ClipKoru/archive/refs/heads/main.zip)，解压后在含有 `main.py` 的文件夹中打开 PowerShell，从第三行开始运行。使用网页模式时，在最后一行的 `main.py` 后加上 `--web`。
 
-**下次打开**时，双击项目根目录的启动脚本即可。也可以在 PowerShell 中选择启动方式。
-
-| 模式 | 双击启动 | 从源码运行 |
-| --- | --- | --- |
-| Windows 桌面 | `启动桌面版.cmd` | `.\.venv\Scripts\python.exe main.py` |
-| 本地网页 | `启动网页版.cmd` | `.\.venv\Scripts\python.exe main.py --web` |
-
-网页版会打开默认浏览器，默认地址是 [127.0.0.1:17366](http://127.0.0.1:17366)。若端口已占用，请使用程序自动打开的地址。关闭标签页后下载仍会继续，可在「偏好设置」中停止本地服务。
+下次可以直接双击源码目录里的 `启动桌面版.cmd` 或 `启动网页版.cmd`。前端随程序提供，无需安装 Node.js。
 
 ## 第一次下载
 
