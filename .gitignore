@@ -1,0 +1,50 @@
+# Python and developer tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Builds and local archives
+/build/
+/dist/
+/release/
+*.spec
+*.zip
+/assets/original/
+
+# Local settings, history, credentials and media
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+cookies*.txt
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.part
+*.log
+.clipkoru-*/
+/downloads/
+/data/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~

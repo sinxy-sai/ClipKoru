@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="__THEME__">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="session" content="__SESSION__" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f8f7" />
+    <title>ClipKoru</title>
+    <link id="favicon" rel="icon" href="/brand/ClipKoru-Light-small.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/icons.js" defer></script>
+    <script src="/field.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="bar-inner">
+        <button class="identity" data-page="new" aria-label="ClipKoru 首页">
+          <img class="mark light" src="/brand/ClipKoru-Light-mark.svg" alt="" />
+          <img class="mark dark" src="/brand/ClipKoru-Dark-mark.svg" alt="" />
+          <span>ClipKoru</span>
+        </button>
+        <nav aria-label="主导航">
+          <button data-page="new" aria-current="page"><i data-icon="add"></i>新建下载</button>
+          <button data-page="queue"><i data-icon="queue"></i>下载队列<b id="number" hidden></b></button>
+          <button data-page="history"><i data-icon="history"></i>下载记录</button>
+        </nav>
+        <div class="tools">
+          <span id="status" role="status"
+            ><span class="signal"></span><span id="statusLabel">连接中</span></span
+          >
+          <span class="seam"></span>
+          <button
+            class="icon"
+            data-action="theme"
+            id="themeSwitch"
+            title="切换外观"
+            aria-label="切换外观"
+          >
+            <i data-icon="moon"></i>
+          </button>
+          <button class="icon" data-action="settings" aria-label="偏好设置" title="偏好设置">
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="mast">
+        <canvas id="field" aria-hidden="true"></canvas>
+        <div class="heading">
+          <h1 id="pageTitle">新建下载</h1>
+          <div class="platforms" id="platforms" aria-label="支持的平台"></div>
+          <p id="pageInfo" hidden></p>
+        </div>
+      </div>
+      <section id="new" aria-label="新建下载">
+        <div id="composer" class="surface">
+          <div class="edit">
+            <div class="write">
+              <label for="input" class="link-symbol"><i data-icon="link"></i></label>
+              <textarea
+                id="input"
+                aria-label="作品链接或分享文案"
+                spellcheck="false"
+                maxlength="32000"
+                placeholder="粘贴链接或整段分享文案，支持批量解析"
+              ></textarea>
+            </div>
+            <div class="edit-tools">
+              <button data-action="paste" class="tonal"><i data-icon="paste"></i>粘贴</button>
+              <button data-action="import" class="text"><i data-icon="import"></i>导入 TXT</button>
+              <input hidden id="file" type="file" accept=".txt,text/plain" />
+              <button data-action="clearInput" class="text" id="clearInput" hidden>
+                <i data-icon="close"></i>清空
+              </button>
+              <span class="count" id="count" aria-live="polite"><b>0</b> / 20<span> 条链接</span></span>
+            </div>
+            <div class="drop-target"><i data-icon="import"></i>松开以添加链接或 TXT 文件</div>
+          </div>
+          <div class="toolbar">
+            <span class="toolbar-label">下载内容</span>
+            <div id="options" class="choices" role="group" aria-label="下载内容，可多选"></div>
+            <button
+              class="primary"
+              id="inspect"
+              data-action="inspect"
+              aria-keyshortcuts="Control+Enter"
+              title="解析链接 (Ctrl + Enter)"
+            >
+              解析链接<i data-icon="arrow"></i>
+            </button>
+          </div>
+        </div>
+        <div class="quick">
+          <div class="destination">
+            <button class="dir" data-action="open" aria-label="打开下载目录">
+              <i data-icon="folder"></i><span id="location">下载目录</span>
+            </button>
+            <button
+              class="icon small"
+              data-action="setDir"
+              aria-label="更改保存位置"
+              title="更改保存位置"
+            >
+              <i data-icon="edit"></i>
+            </button>
+          </div>
+          <div class="formats">
+            <label class="mini-select"
+              ><i data-icon="quality"></i><span id="selectedQuality">最高画质</span
+              ><i data-icon="down"></i>
+              <select id="quickQuality" aria-label="视频画质">
+                <option value="best">最高画质</option>
+                <option value="1080">1080P</option>
+                <option value="720">720P</option>
+              </select>
+            </label>
+            <span class="seam"></span>
+            <label class="mini-select"
+              ><i data-icon="audio"></i><span id="selectedAudio">MP3</span><i data-icon="down"></i>
+              <select id="quickAudio" aria-label="音频格式">
+                <option value="mp3">MP3</option>
+                <option value="m4a">M4A</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="feedback" aria-live="polite" hidden></div>
+        <section id="parsed" aria-label="解析结果" hidden></section>
+        <section id="recent">
+          <div class="section-head">
+            <h2>最近下载</h2>
+            <button class="text" data-page="history">查看全部<i data-icon="chevron"></i></button>
+          </div>
+          <div id="recents" class="list"></div>
+        </section>
+      </section>
+      <section id="queue" hidden aria-label="下载队列">
+        <div class="section-head filters">
+          <div class="segmented" id="filter" role="group" aria-label="任务状态">
+            <button data-filter="all" aria-pressed="true">全部</button
+            ><button data-filter="working" aria-pressed="false">进行中</button
+            ><button data-filter="other" aria-pressed="false">失败与取消</button>
+          </div>
+          <button class="text" data-action="open"><i data-icon="folder"></i>打开目录</button>
+        </div>
+        <div id="jobs" class="list"></div>
+        <div id="finished"></div>
+      </section>
+      <section id="history" hidden aria-label="下载记录">
+        <div class="section-head search-bar">
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              type="search"
+              spellcheck="false"
+              id="search"
+              placeholder="搜索标题、作者或平台"
+              aria-label="搜索下载记录"
+          /></label>
+          <button class="text" id="erase" data-action="erase"><i data-icon="trash"></i>清空记录</button>
+        </div>
+        <div id="records"></div>
+      </section>
+    </main>
+    <footer>
+      <span id="mode">ClipKoru</span><span id="version"></span>
+      <button class="text" data-action="help"><i data-icon="help"></i>使用帮助</button>
+    </footer>
+
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h2 id="settingsTitle">偏好设置</h2>
+        <button data-action="dismiss" class="icon" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <fieldset class="appearance">
+        <legend>外观</legend>
+        <div class="segmented" id="themes">
+          <button data-theme-choice="system" aria-pressed="false">
+            <i data-icon="monitor"></i>跟随系统
+          </button>
+          <button data-theme-choice="light" aria-pressed="false"><i data-icon="sun"></i>浅色</button>
+          <button data-theme-choice="dark" aria-pressed="false"><i data-icon="moon"></i>深色</button>
+        </div>
+      </fieldset>
+      <label for="directory">下载目录</label>
+      <div class="picker">
+        <input id="directory" spellcheck="false" /><button class="outline" data-action="pick">
+          <i data-icon="folder"></i>浏览
+        </button>
+      </div>
+      <div class="form-pair">
+        <label
+          >视频画质<select id="quality">
+            <option value="best">最高可用画质</option>
+            <option value="1080">优先 1080P 及以下</option>
+            <option value="720">优先 720P 及以下</option>
+          </select></label
+        >
+        <label
+          >音频格式<select id="audio">
+            <option value="mp3">MP3</option>
+            <option value="m4a">M4A · AAC 192 kbps</option>
+          </select></label
+        >
+      </div>
+      <p>下载设置对新任务生效。每条作品单独保存，同名文件夹自动编号。</p>
+      <div class="modal-actions">
+        <button id="quit" class="text danger" data-action="quit" hidden>停止本地服务</button
+        ><button class="text" data-action="dismiss">取消</button
+        ><button class="primary" data-action="save">保存设置</button>
+      </div>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <div class="modal-head">
+        <h2 id="helpTitle">使用帮助</h2>
+        <button data-action="dismiss" class="icon" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <div class="help-content">
+        <h3>如何批量保存？</h3>
+        <p>
+          粘贴链接、整段分享文案，或拖入 UTF-8 编码的 TXT 文件。每次最多 20
+          条链接，指向同一作品的链接会合并。
+        </p>
+        <p>
+          勾选想保存的内容，按 <kbd>Ctrl</kbd> +
+          <kbd>Enter</kbd> 解析。在结果中可以逐条调整，未选中的作品会跳过。
+        </p>
+        <h3>为什么有些选项不可用？</h3>
+        <p>
+          选项取决于作品中实际可用的媒体。优先使用公开的无水印播放源，保留原片内嵌标记。图文作品默认选择图片，首图可单独保存为封面。
+        </p>
+        <h3>解析失败怎么办？</h3>
+        <p>确认作品公开可见，重新复制完整链接。小红书请保留分享参数。平台限流时请稍后重试。</p>
+        <h3>文件和记录存在哪里？</h3>
+        <p>
+          点击保存路径可打开下载目录。最近 200
+          条记录保存在本机，清空记录不会删除媒体。请仅保存有权使用的内容。
+        </p>
+      </div>
+      <div class="modal-actions"><button class="primary" data-action="dismiss">知道了</button></div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button class="text" data-action="dismiss" autofocus>取消</button
+        ><button class="primary" data-action="yes">确定</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+yt-dlp==2026.12.12
+requests==2.34.2
+brotli==1.2.1
+imageio-ffmpeg==0.8.2
+pillow==13.0.0
+pywebview==6.2.1; sys_platform == "win32"
